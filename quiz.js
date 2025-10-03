@@ -1,26 +1,27 @@
-// Function to check the user's answer
+// 1️⃣ دالة للتحقق من إجابة المستخدم
 function checkAnswer() {
-    // Step 1: correct answer
+    // 2️⃣ تحديد الإجابة الصحيحة
     let correctAnswer = "4";
 
-    // Step 2: get the selected radio button
+    // 3️⃣ استرجاع الإجابة المختارة من المستخدم
     let selectedOption = document.querySelector('input[name="quiz"]:checked');
 
-    // Step 3: check if user selected something
+    // 4️⃣ التحقق واش المستخدم اختار جواب
     if (!selectedOption) {
         document.getElementById("feedback").textContent = "Please select an answer!";
-        return;
+        return; // إيقاف الدالة إذا لم يختر المستخدم شيء
     }
 
     let userAnswer = selectedOption.value;
 
-    // Step 4: compare with correct answer
+    // 5️⃣ المقارنة مع الإجابة الصحيحة
     if (userAnswer === correctAnswer) {
+        // 6️⃣ إذا كان الجواب صحيح، نعرض رسالة النجاح
         document.getElementById("feedback").textContent = "Correct! Well done.";
     } else {
+        // 7️⃣ إذا كان الجواب خطأ، نعرض رسالة الخطأ
         document.getElementById("feedback").textContent = "That's incorrect. Try again!";
     }
 }
 
-// Step 5: add event listener
-document.getElementById("submit-answer").addEventListener("click", checkAnswer);
+// 8️⃣ إضافة حدث
